@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>phantom</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Source Sans Pro", Helvetica, sans-serif;
+            color: #585858;
+        }
+
+        .menu-toggle {
+            font-size: 34px;
+            padding: 40px;
+            padding-right: 100px;
+            display: block;
+            position: fixed;
+            right: -80px;
+            top: 0;
+            z-index: 100;
+            border: none;
+        }
+
+        .hero-section {
+            margin-top: 175px;
+            padding: 0 100px;
+        }
+
+        .hero-branding {
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-branding h3 {
+            font-weight: 900;
+            letter-spacing: 0.35em;
+            font-size: 16pt;
+            margin-left: 20px;
+        }
+
+        .hero-section h1 {
+            font-size: 2.75em;
+            font-weight: 700;
+            line-height: 1.3;
+            margin: 1em 0;
+            letter-spacing: -0.035em;
+            width: 75%;
+        }
+
+        .hero-section p {
+            font-size: 16pt;
+            font-weight: 100;
+            line-height: 1.75;
+        }
+
+        .gallery-container {
+            padding: 0 100px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-top: 100px;
+            gap: 50px;
+            width: 100%;
+        }
+
+        .gallery-box {
+            width: 100%;
+            height: 35vh;
+            transform: scale(.99);
+            transition: 1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+            background-size: 115%;
+        }
+
+        @media screen and (max-width: 1024px) and (min-width:681px) {
+            .gallery-box {
+                height: 28vh;
+            }
+
+            .gallery-box:hover {
+                transform: scale(1.1);
+            }
+        }
+
+        .gallery-box:hover {
+            transform: scale(1.1);
+        }
+        .bgwh{
+            width: 400px;
+            height: 400px;
+        }
+        .bg1 {
+            background-image: url("phantom/pic01.jpg");
+        }
+
+        .bg2 {
+            background-image: url("phantom/pic02.jpg");
+        }
+
+        .bg3 {
+            background-image: url("phantom/pic03.jpg");
+        }
+
+        .bg4 {
+            background-image: url("phantom/pic04.jpg");
+        }
+
+        .bg5 {
+            background-image: url("phantom/pic05.jpg");
+        }
+
+        .bg6 {
+            background-image: url("phantom/pic06.jpg");
+        }
+
+        .bg7 {
+            background-image: url("phantom/pic07.jpg");
+        }
+
+        .bg8 {
+            background-image: url("phantom/pic08.jpg");
+        }
+
+        .bg9 {
+            background-image: url("phantom/pic09.jpg");
+        }
+
+        .bg10 {
+            background-image: url("phantom/pic10.jpg");
+        }
+
+        .bg11 {
+            background-image: url("phantom/pic11.jpg");
+        }
+
+        .bg12 {
+            background-image: url("phantom/pic12.jpg");
+        }
+        .ovbg{
+            background-image: url(phantom/download.svg);
+            background-size: 450px;
+            background-position-x: -25px;
+            background-position-y: -25px;
+            background-image: black;
+            opacity: 0.4;
+        }
+
+        .overlay-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.9;
+            
+        }
+        /* .ovbg{
+            background-image: url(phantom/download.svg);
+            background-size: 450px;
+            background-position-x: -25px;
+            background-position-y: -25px;
+            opacity: 0.4;
+        } */
+
+        .shade-1 {
+            background-color: #E6899A;
+        }
+
+        .shade-2 {
+            background-color: #7CC3EE;
+        }
+
+        .shade-3 {
+            background-color: #88CCC1;
+        }
+
+        .shade-4 {
+            background-color: #C973A1;
+        }
+
+        .shade-5 {
+            background-color: #BA9AD3;
+        }
+
+        .shade-6 {
+            background-color: #8AA1EB;
+        }
+
+        .gallery-box h3 {
+            font-weight: 900;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            z-index: 10;
+            position: relative;
+        }
+
+        .gallery-box p {
+            display: none;
+            position: relative;
+        }
+
+        .gallery-box:hover p {
+            display: block;
+        }
+
+        .gallery-box:hover h3 {
+            transform: translateY(-20px);
+            transition-duration: 1s
+        }
+
+        .gallery-box:hover .overlay-layer {
+            display: none;
+        }
+
+        .site-footer {
+            background-color: #f6f6f6;
+            width: 100%;
+            margin-top: 150px;
+            letter-spacing: 5px;
+            gap: 50px;
+            padding: 60px 20px;
+            display: flex;
+            /* text-align: center; */
+            flex-wrap: wrap;
+        }
+
+        .footer-main {
+            width: 60%;
+            padding: 20px 200px 20px 200px;
+        }
+
+        .footer-main input {
+            outline: none;
+            border: none;
+            background-color: transparent;
+            font-size: 18px;
+            padding: 10px 0;
+            border-bottom: 1.5px solid;
+            text-align: left;
+            width: 48%;
+        }
+
+        .footer-main button {
+            outline: none;
+            border: none;
+            color: white;
+            border-radius: 10px;
+            background-color: #585858;
+            font-size: 16px;
+            padding: 20px 30px;
+            text-align: left;
+            font-weight: 800;
+            margin-top: 45px;
+        }
+
+        i {
+            /* border: 1px solid #585858; */
+            padding: 15px;
+            font-size: 30px;
+            border: 1px solid black;
+            border-radius: 3px;
+            margin: 10px;
+            margin-top: 50px;
+        }
+
+        .footer-social h2 {
+            text-align: start;
+        }
+
+        .icon-block {
+            text-align: left;
+        }
+
+        .icon-block i {
+            margin-top: 20px;
+        }
+        .footer-social2{
+            display: none;
+        }
+
+        @media screen and (max-width: 1268px) {
+            .gallery-container {
+                grid-template: repeat(6, 1fr) / repeat(2, 1fr);
+            }
+            .footer-social{
+                padding-left: 45px;
+            }
+            .site-footer {
+                padding: 0;
+                width: 100%;
+                padding-bottom: 20px;
+            }
+            .footer-main {
+                width: 100%;
+                padding: 20px 50px;
+            }
+            i{
+                padding: 5px;
+                font-size: 20px;
+                border: 1px solid black;
+                border-radius: 5px;
+            }
+        }
+
+        @media screen and (max-width: 750px) {
+            html {
+                font-size: 12px;
+            }
+
+            .gallery-container {
+                grid-template: repeat(12, 1fr) / 1fr;
+            }
+
+            .gallery-box {
+                padding: 20px;
+            }
+
+            .gallery-box h3 {
+                font-size: 18px;
+            }
+
+            .gallery-box p {
+                font-size: 16px;
+            }
+
+            .gallery-box:hover p {
+                display: block;
+            }
+
+            .gallery-box:hover h3 {
+                transform: translateY(-20px);
+            }
+
+            .gallery-box:hover .overlay-layer {
+                display: none;
+            }
+            .footer-social{
+                display: none;
+            }
+            .footer-social2{
+                display: flex;
+                padding-left: 30px; 
+            }
+            
+        }
+
+        @media screen and (max-width: 600px) {
+
+            .hero-section,
+            .gallery-container {
+                padding: 0 20px;
+            }
+            .footer-main button{
+                padding: 20px 45%;
+                margin-left: 0;
+                /* text-align: left; */
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="menu-toggle">
+        <i style="border: none;" class="fa-solid fa-bars"></i>
+    </div>
+    <main>
+        <section class="hero-section">
+            <div class="hero-branding">
+                <img src="phantom/phantom-logo.svg" height="45px">
+                <h3>PHANTOM</h3>
+            </div>
+            <h1>Erat ut Sapien, mus curae, morbi dictum duis aenean auctor at Dictum.</h1>
+            <p>Etiam quis viverra lorem, in semper lorem. Sed nisl arcu euismod sit amet nisi euismod sed cursus arcu
+                elementum ipsum arcu vivamus quis venenatis orci lorem ipsum et magna feugiat veroeros aliquam. Lorem
+                ipsum dolor sit amet nullam dolore.</p>
+        </section>
+
+        <section class="gallery-container">
+            <div class="gallery-box bgwh bg1">
+                <div class="ovbg overlay-layer shade-1"></div>
+                <h3>Lorem</h3>
+                <p>Magna feugiat lorem ipsum dolor nullam</p>
+            </div>
+            <div class="gallery-box bgwh bg2">
+                <div class="ovbg overlay-layer shade-2"></div>
+                <h3>Ipsum</h3>
+                <p>Magna feugiat lorem ipsum dolor nullam</p>
+            </div>
+            <div class="gallery-box bgwh bg3">
+                <div class="ovbg overlay-layer shade-3"></div>
+                <h3>Dolor</h3>
+                <p>Magna feugiat lorem ipsum dolor nullam</p>
+            </div>
+            <div class="gallery-box bgwh bg4">
+                <div class="ovbg overlay-layer shade-4"></div>
+                <h3>Amet</h3>
+                <p>Magna feugiat lorem ipsum dolor nullam</p>
+            </div>
+            <div class="gallery-box bgwh bg5">
+                <div class="ovbg overlay-layer shade-5"></div>
+                <h3>Nullam</h3>
+                <p>Magna feugiat lorem ipsum dolor nullam</p>
+            </div>
+            <div class="gallery-box bgwh bg6">
+                <div class="ovbg overlay-layer shade-6"></div>
+                <h3>Sed</h3>
+                <p>Magna feugiat lorem ipsum dolor nullam</p>
+            </div>
+            <div class="gallery-box bgwh bg7">
+                <div class="ovbg overlay-layer shade-1"></div>
+                <h3>Feugiat</h3>
+                <p>Magna feugiat lorem ipsum dolor nullam</p>
+            </div>
+            <div class="gallery-box bgwh bg8">
+                <div class="ovbg overlay-layer shade-2"></div>
+                <h3>Magna</h3>
+                <p>Magna feugiat lorem ipsum dolor nullam</p>
+            </div>
+            <div class="gallery-box bgwh bg9">
+                <div class="ovbg overlay-layer shade-3"></div>
+                <h3>Aliquam</h3>
+                <p>Magna feugiat lorem ipsum dolor nullam</p>
+            </div>
+            <div class="gallery-box bgwh bg10">
+                <div class="ovbg overlay-layer shade-4"></div>
+                <h3>Tempus</h3>
+                <p>Magna feugiat lorem ipsum dolor nullam</p>
+            </div>
+            <div class="gallery-box bgwh bg11">
+                <div class="ovbg overlay-layer shade-5"></div>
+                <h3>Adipiscing</h3>
+                <p>Magna feugiat lorem ipsum dolor nullam</p>
+            </div>
+            <div class="gallery-box bgwh bg12">
+                <div class="ovbg overlay-layer shade-6"></div>
+                <h3>Elit</h3>
+                <p>Magna feugiat lorem ipsum dolor nullam</p>
+            </div>
+        </section>
+
+
+        <footer class="site-footer">
+                    <div class="footer-social2">
+                <!-- <h2 style="padding-left: 20px;">FOLLOW</h2> -->
+                <div>
+                    <h2 style="padding-left: 10px;">FOLLOW</h2>
+                    <div>
+                        <i class="fa-brands fa-twitter"></i>
+                        <i class="fa-brands fa-facebook-f"></i>
+                        <i class="fa-brands fa-instagram"></i>
+                        <i class="fa-brands fa-dribbble"></i>
+                        <i class="fa-brands fa-github"></i>
+                        <i class="fa-brands fa-500px"></i>
+                        <i class="fa-solid fa-phone-flip"></i>
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-main">
+                <h3 style="text-align: start;">GET IN TOUCH</h3>
+                <div style="display: flex; justify-content: space-between; margin: 70px 0; flex-wrap: wrap;">
+                    <input type="text" placeholder="Name">
+                    <input type="email" placeholder="Email">
+                </div>
+                <input type="text" placeholder="Message" style="width: 100%;">
+                <div >
+                    <button style="text-align: left;">SEND</button>
+                </div>
+                <p style="letter-spacing: normal; margin-top: 80px; text-align: start;">© Untitled. All rights reserved</p>
+            </div>
+            <div class="footer-social">
+                <h2 style="padding-left: 10px;">FOLLOW</h2>
+                <div>
+                    <div>
+                        <i class="fa-brands fa-twitter"></i>
+                        <i class="fa-brands fa-facebook-f"></i>
+                        <i class="fa-brands fa-instagram"></i>
+                        <i class="fa-brands fa-dribbble"></i>
+                        <i class="fa-brands fa-github"></i>
+                    </div>
+                    <div class="icon-block">
+                        <i class="fa-brands fa-500px"></i>
+                        <i class="fa-solid fa-phone-flip"></i>
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+
+</html>
